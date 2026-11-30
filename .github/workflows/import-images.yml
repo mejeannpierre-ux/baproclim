@@ -1,0 +1,34 @@
+name: Importer les images
+on:
+  push:
+    paths: ['.github/workflows/import-images.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger les images
+        run: |
+          set -e
+          mkdir -p images
+          base="https://res.cloudinary.com/dmedrm78m/image/upload/sendpage/ai-generated/c125fae0-5295-4eca-9b6a-5030457ffd10"
+          dl(){ curl -fsSL "$base/$2.webp" -o "images/$1.webp"; }
+          dl hero hoyhidiswmqej9bij6uh
+          dl a-propos cfvm2um47wv839sxqa6a
+          dl installation gqaqrpyvc5he7upplwyg
+          dl maintenance bjbq1n38m9dfant3waer
+          dl depannage izue66qsrgok5l7eaco7
+          dl galerie-1 kb7teick9mbzomfycg3i
+          dl galerie-2 wum3xvdweyzczf2wvcc0
+          dl galerie-3 rmifmiffnmhojzgzrvom
+          ls -la images
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git diff --cached --quiet || git commit -m "Ajout des images du site"
+          git push
